@@ -1,0 +1,18 @@
+## Ignore Visual Studio & build artifacts
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Ignore sensitive configuration & production secrets
+appsettings.Production.json
+*.publishsettings
+secrets.json
+.env
+
+## OS generated files
+.DS_Store
+Thumbs.db

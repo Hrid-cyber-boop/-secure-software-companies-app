@@ -1,0 +1,59 @@
+@model SSD_Lab1.Models.Company
+
+@{
+    ViewData["Title"] = "Create Company";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white py-3">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Add New Company</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-bold"></label> <span class="text-danger">*</span>
+                        <input asp-for="Name" class="form-control" placeholder="Enter company name (e.g. BlackBerry Limited)" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="YearsInBusiness" class="form-label fw-bold"></label> <span class="text-danger">*</span>
+                            <input asp-for="YearsInBusiness" class="form-control" type="number" min="0" placeholder="e.g. 25" />
+                            <span asp-validation-for="YearsInBusiness" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Province" class="form-label fw-bold"></label>
+                            <input asp-for="Province" class="form-control" placeholder="e.g. ON, QC, BC (Optional)" />
+                            <span asp-validation-for="Province" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Website" class="form-label fw-bold"></label> <span class="text-danger">*</span>
+                        <input asp-for="Website" class="form-control" placeholder="https://www.example.com" />
+                        <span asp-validation-for="Website" class="text-danger"></span>
+                        <div class="form-text">Must be a valid fully-qualified web address starting with http:// or https://.</div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-check-circle"></i> Save Company
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
