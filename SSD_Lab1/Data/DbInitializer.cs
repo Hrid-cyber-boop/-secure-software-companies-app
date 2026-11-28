@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using SSD_Lab1.Models;
 
 namespace SSD_Lab1.Data
 {
     /// <summary>
-    /// Seeds the database with required roles (Supervisor, Employee), initial users, and company records.
+    /// Seeds the database with required roles, users and company records.
+    /// User passwords are retrieved securely from configuration.
     /// </summary>
     public static class DbInitializer
     {
@@ -14,9 +16,11 @@ namespace SSD_Lab1.Data
             var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
             var userManager = serviceProvider.GetRequiredService<UserManager<ApplicationUser>>();
             var context = serviceProvider.GetRequiredService<ApplicationDbContext>();
+            var configuration = serviceProvider.GetRequiredService<IConfiguration>();
 
             // 1. Ensure required roles exist
             string[] roleNames = { "Supervisor", "Employee" };
+
             foreach (var roleName in roleNames)
             {
                 if (!await roleManager.RoleExistsAsync(roleName))
@@ -28,8 +32,12 @@ namespace SSD_Lab1.Data
             // 2. Seed Supervisor User
             string supervisorEmail = "supervisor@ssdlab1.com";
             var supervisorUser = await userManager.FindByEmailAsync(supervisorEmail);
+
             if (supervisorUser == null)
             {
+                var supervisorPassword = configuration["SeedUsers:SupervisorPassword"]
+                    ?? throw new InvalidOperationException("Supervisor password is missing.");
+
                 supervisorUser = new ApplicationUser
                 {
                     UserName = supervisorEmail,
@@ -41,18 +49,29 @@ namespace SSD_Lab1.Data
                     EmailConfirmed = true
                 };
 
-                var createSupervisorResult = await userManager.CreateAsync(supervisorUser, "Password123!");
+                var createSupervisorResult = await userManager.CreateAsync(
+                    supervisorUser, supervisorPassword);
+
                 if (createSupervisorResult.Succeeded)
                 {
                     await userManager.AddToRoleAsync(supervisorUser, "Supervisor");
+                }
+                else
+                {
+                    throw new InvalidOperationException(
+                        "Failed to create Supervisor account.");
                 }
             }
 
             // 3. Seed Employee User
             string employeeEmail = "employee@ssdlab1.com";
             var employeeUser = await userManager.FindByEmailAsync(employeeEmail);
+
             if (employeeUser == null)
             {
+                var employeePassword = configuration["SeedUsers:EmployeePassword"]
+                    ?? throw new InvalidOperationException("Employee password is missing.");
+
                 employeeUser = new ApplicationUser
                 {
                     UserName = employeeEmail,
@@ -64,10 +83,17 @@ namespace SSD_Lab1.Data
                     EmailConfirmed = true
                 };
 
-                var createEmployeeResult = await userManager.CreateAsync(employeeUser, "Password123!");
+                var createEmployeeResult = await userManager.CreateAsync(
+                    employeeUser, employeePassword);
+
                 if (createEmployeeResult.Succeeded)
                 {
                     await userManager.AddToRoleAsync(employeeUser, "Employee");
+                }
+                else
+                {
+                    throw new InvalidOperationException(
+                        "Failed to create Employee account.");
                 }
             }
 

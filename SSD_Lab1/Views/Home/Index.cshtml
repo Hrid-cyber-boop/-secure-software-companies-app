@@ -4,49 +4,90 @@
 
 <div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
     <div class="container-fluid py-5">
-        <h1 class="display-5 fw-bold text-primary"><i class="bi bi-shield-check"></i> SSD_Lab1 Enterprise Portal</h1>
+
+        <h1 class="display-5 fw-bold text-primary">
+            <i class="bi bi-shield-check"></i>
+            SSD Enterprise Portal
+        </h1>
+
         <p class="col-md-8 fs-4">
-            Welcome to the Secure Software Development Lab 1 Application. This project demonstrates role-based access control (RBAC), custom Identity user extension with <code>ApplicationUser</code>, Entity Framework Core migrations with LocalDB/Azure SQL, and secure CRUD operations for the <code>Company</code> entity.
+            Welcome to the Secure Software Development Application.
+            This application provides secure company management using
+            role-based access control, ASP.NET Core Identity,
+            Entity Framework Core and SQL Server.
         </p>
+
         <hr class="my-4">
+
         <div class="row g-3">
+
             <div class="col-md-6">
                 <div class="card h-100 border-primary">
+
                     <div class="card-header bg-primary text-white fw-bold">
-                        <i class="bi bi-people-fill"></i> Pre-Seeded Security Credentials
+                        <i class="bi bi-people-fill"></i>
+                        User Access
                     </div>
+
                     <div class="card-body">
-                        <p class="card-text">Use the pre-seeded accounts below to test role permissions:</p>
+
+                        <p class="card-text">
+                            Please log in using your assigned account
+                            to access the company directory.
+                        </p>
+
                         <ul class="list-group list-group-flush mb-3">
+
                             <li class="list-group-item">
-                                <strong>Supervisor (Full Access):</strong><br />
-                                Email: <code>supervisor@ssdlab1.com</code><br />
-                                Password: <code>Password123!</code>
+                                <strong>Supervisor:</strong>
+                                Create, view, edit and delete company records.
                             </li>
+
                             <li class="list-group-item">
-                                <strong>Employee (Read-Only Access):</strong><br />
-                                Email: <code>employee@ssdlab1.com</code><br />
-                                Password: <code>Password123!</code>
+                                <strong>Employee:</strong>
+                                View company records with read-only access.
                             </li>
+
                         </ul>
+
+                        <p class="text-muted">
+                            Login credentials are provided privately
+                            to authorized users.
+                        </p>
+
                     </div>
                 </div>
             </div>
+
             <div class="col-md-6">
                 <div class="card h-100 border-success">
+
                     <div class="card-header bg-success text-white fw-bold">
-                        <i class="bi bi-building"></i> Companies Directory
+                        <i class="bi bi-building"></i>
+                        Companies Directory
                     </div>
+
                     <div class="card-body d-flex flex-column justify-content-between">
+
                         <p class="card-text">
-                            Access the Companies repository. Unauthenticated guests are automatically challenged and redirected to login. Employees can view records, while Supervisors have full authoring rights (Create, Edit, Delete).
+                            Access the Companies repository.
+                            Users must log in before accessing company records.
+                            Available actions depend on the user's assigned role.
                         </p>
-                        <a asp-controller="Companies" asp-action="Index" class="btn btn-success btn-lg mt-auto">
-                            <i class="bi bi-arrow-right-circle"></i> Browse Companies
+
+                        <a asp-controller="Companies"
+                           asp-action="Index"
+                           class="btn btn-success btn-lg mt-auto">
+
+                            <i class="bi bi-arrow-right-circle"></i>
+                            Browse Companies
+
                         </a>
+
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </div>

@@ -1,18 +1,17 @@
-## Ignore Visual Studio & build artifacts
 .vs/
 bin/
 obj/
+.git/
 *.user
 *.suo
-*.userosscache
-*.sln.docstates
-
-## Ignore sensitive configuration & production secrets
-appsettings.Production.json
+*.pubxml
+*.pubxml.user
 *.publishsettings
+*.mdf
+*.ldf
 secrets.json
 .env
-
-## OS generated files
-.DS_Store
-Thumbs.db
+.env.*
+appsettings.Production.json
+publish/
+*.docx
